@@ -1,0 +1,21 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # 1. The Message Broker (For Celery)
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: inventory_rabbitmq
+    ports:
+      - "5672:5672"   # The port Celery uses to send messages
+      - "15672:15672" # The Web UI dashboard to watch your queues
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  # 2. The Channel Layer (For Django Channels / WebSockets)
+  redis:
+    image: redis:alpine
+    container_name: inventory_redis
+    ports:
+      - "6379:6379" # The default Redis port
